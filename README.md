@@ -92,8 +92,9 @@ curl "http://localhost:8001/news?limit=20&offset=0"
 
 Para rodar no Render com PostgreSQL gerenciado:
 
-- defina `DATABASE_URL` com a connection string do banco;
-- se a URL nao vier com `ssl`/`sslmode`, habilite `DB_SSL_REQUIRE=true`;
+- prefira a **Internal Database URL** do Render (mesmo region) em `DATABASE_URL`;
+- converta o esquema para `postgresql+asyncpg://` (a app tambem normaliza `postgres://`);
+- URL externa / outro managed DB: use `DB_SSL_REQUIRE=true` (SSL via `connect_args`, nao query string);
 - o container ja sobe com porta dinamica via `PORT` (fallback `8000`).
 
 ## Arquitetura (visão rápida)
