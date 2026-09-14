@@ -39,19 +39,15 @@ def database_host(url: str) -> str | None:
 
 
 def db_ssl_required(url: str) -> bool:
-    """SSL para hosts managed; localhost/Docker e hostname interno do Render ficam sem TLS."""
-    if _is_truthy(os.getenv("DB_SSL_REQUIRE")):
+    """SSL para hosts managed (inclui Postgres Render interno/externo)."""
+    if _is_truthy(os.getenv("DB_SSL_REQUIRE")) or _is_truthy(os.getenv("DB_SSL")):
         return True
-    if not (_is_truthy(os.getenv("RENDER")) or _is_truthy(os.getenv("DB_SSL"))):
+    if not _is_truthy(os.getenv("RENDER")):
         return False
 
     host = (database_host(url) or "").lower().strip("[]")
-    if not host or host in {"localhost", "127.0.0.1", "::1", "postgres", "db"}:
-        return False
-    # Hostname interno do Render Postgres (sem sufixo .oregon-postgres.render.com)
-    if host.startswith("dpg-") and "." not in host:
-        return False
-    return True
+    # Local / Docker Compose: sem TLS
+    return bool(host) and host not in {"localhost", "127.0.0.1", "::1", "postgres", "db"}
 
 
 DATABASE_URL = normalize_database_url(

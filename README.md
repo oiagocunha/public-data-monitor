@@ -94,7 +94,7 @@ Para rodar no Render com PostgreSQL gerenciado:
 
 - prefira a **Internal Database URL** do Render (mesmo region) em `DATABASE_URL`;
 - converta o esquema para `postgresql+asyncpg://` (a app tambem normaliza `postgres://`);
-- URL externa / outro managed DB: use `DB_SSL_REQUIRE=true` (SSL via `connect_args`, nao query string);
+- no Render, TLS e aplicado automaticamente via `connect_args` (asyncpg nao usa `?ssl=` na URL);
 - o container ja sobe com porta dinamica via `PORT` (fallback `8000`).
 
 ## Arquitetura (visão rápida)
